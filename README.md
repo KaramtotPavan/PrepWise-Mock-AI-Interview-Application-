@@ -1,68 +1,70 @@
-# PrepWise - AI Mock Interview Platform
+# PrepWise — AI Mock Interview Platform
 
-PrepWise is an AI-powered mock interview platform designed to help users prepare for technical interviews. It provides real-time voice-assisted interview sessions and generates tailored interview questions using Google Gemini. The platform leverages Firebase for authentication and storage, and it is built using Next.js with ShadCN components for a modern and responsive UI.
+[![CI](https://github.com/KaramtotPavan/PrepWise-Mock-AI-Interview-Application-/actions/workflows/ci.yml/badge.svg)](https://github.com/KaramtotPavan/PrepWise-Mock-AI-Interview-Application-/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-## 🚀 Features
-- **AI-Powered Interview Questions**: Uses Google Gemini to generate intelligent and relevant interview questions.
-- **Voice Assistance**: Integrated with Vapi.ai for real-time voice responses and interaction.
-- **Secure Authentication**: Firebase Authentication for user login and access control.
-- **Cloud Storage**: Firebase Storage for storing user-related data.
-- **Modern UI**: Built with Next.js and ShadCN components for a sleek and responsive design.
-- **Deployed on Vercel**: Ensuring high availability and performance.
+**Live Demo:** [prep-wise-mock-ai-interview-applica.vercel.app](https://prep-wise-mock-ai-interview-applica.vercel.app)
 
-## 🛠️ Tech Stack
-- **Frontend**: Next.js, ShadCN components
-- **AI Integration**: Google Gemini
-- **Voice Assistance**: Vapi.ai
-- **Authentication & Storage**: Firebase Authentication, Firebase Storage
-- **Deployment**: Vercel
-
-## 📦 Installation
-To set up the project locally, follow these steps:
-
-1. Clone the repository:
-   ```sh
-   git clone https://github.com/Priyanshu0707/jsm_mock_interview_platform
-   cd jsm_mock_interview_platform
-   ```
-2. Install dependencies:
-   ```sh
-   npm install
-   ```
-3. Set up environment variables:
-   Create a `.env.local` file and add your Firebase and API keys:
-   ```sh
-   NEXT_PUBLIC_FIREBASE_API_KEY=your_api_key
-   NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_auth_domain
-   NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
-   NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_storage_bucket
-   NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
-   NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
-   NEXT_PUBLIC_GEMINI_API_KEY=your_gemini_api_key
-   NEXT_PUBLIC_VAPI_API_KEY=your_vapi_api_key
-   ```
-4. Run the development server:
-   ```sh
-   npm run dev
-   ```
-   The app will be available at `http://localhost:3000`.
-
-## 🚀 Deployment
-To deploy on Vercel, run:
-```sh
-vercel
-```
-Or, use the Vercel dashboard to connect and deploy the repository.
-
-## 🤝 Contributing
-Contributions are welcome! If you have suggestions or want to improve the platform, feel free to fork the repository and submit a pull request.
-
-## 📄 License
-This project is licensed under the MIT License.
-
-## 📬 Contact
-For any queries or suggestions, reach out via GitHub Issues.
+PrepWise is a full-stack AI-powered mock interview platform that simulates realistic technical and behavioral interviews with real-time voice interaction and structured post-interview feedback.
 
 ---
-**Live Demo**: [PrepWise on Vercel](https://jsm-mock-interview-pla-git-32a91e-priyanshu-s-projects-98364364.vercel.app/)
 
+## Features
+
+- **Real-Time Voice Interviews:** Powered by **VAPI.ai** (`@vapi-ai/web`) for natural, conversational interview sessions.
+- **Tailored Question Generation:** Uses **Google Gemini** via the Vercel AI SDK (`@ai-sdk/google`) to generate role-, level-, and tech-stack-specific interview questions.
+- **Structured Feedback & Scoring:** Evaluates candidate responses with category scores, strengths, and areas for improvement.
+- **Authentication & Isolated Storage:** Secure email/password authentication and session-cookie handling using **Firebase Auth** and **Firebase Admin / Firestore**.
+- **Automated CI/CD:** GitHub Actions workflow (`lint` + `tsc --noEmit`) and automated deployments on **Vercel**.
+
+---
+
+## Tech Stack
+
+- **Frontend:** Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, shadcn/ui, React Hook Form, Zod
+- **AI & Voice:** Google Gemini (`@ai-sdk/google`, `ai`), VAPI.ai (`@vapi-ai/web`)
+- **Backend & Auth:** Next.js Server Actions & Route Handlers, Firebase Authentication, Cloud Firestore (`firebase-admin`)
+- **Tooling & Deployment:** ESLint, TypeScript, GitHub Actions, Vercel
+
+---
+
+## My Contributions & Team
+
+Built collaboratively with [@Priyanshu0707](https://github.com/Priyanshu0707). My primary focus areas include:
+
+- **Authentication & Data Isolation:** Firebase Auth session-cookie flows and Firestore data storage via `firebase-admin`.
+- **AI Voice & Generation Pipeline:** Integration of `@vapi-ai/web` interview sessions and the `/api/vapi/generate` Gemini question-generation endpoint.
+- **Production Hardening & CI/CD:** Environment-based Firebase client/admin configuration, lazy Admin SDK initialization, TypeScript/ESLint resolution, GitHub Actions CI (`ci.yml`), and Vercel deployment.
+
+---
+
+## Local Setup
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/KaramtotPavan/PrepWise-Mock-AI-Interview-Application-.git
+   cd PrepWise-Mock-AI-Interview-Application-
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Configure environment variables:**
+   Copy `.env.example` to `.env.local` and fill in your credentials:
+   ```bash
+   cp .env.example .env.local
+   ```
+
+4. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## License
+
+This project is licensed under the MIT License — see the [LICENSE](./LICENSE) file for details.
